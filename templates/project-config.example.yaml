@@ -1,0 +1,41 @@
+version: 1
+
+project:
+  document_patterns:
+    - README.md
+    - AGENTS.md
+    - docs/**/*.md
+    - .pi/**/*.md
+  exclude_patterns:
+    - .git/**
+    - node_modules/**
+    - dist/**
+    - build/**
+    - secrets/**
+
+orchestration:
+  default_budget: standard
+  approval:
+    architecture_changes: true
+    public_interface_changes: true
+    auth_or_security_changes: true
+    schema_or_migration_changes: true
+    deployment_changes: true
+    destructive_commands: true
+    deep_model_escalation: true
+  concurrency:
+    model_calls: 2
+    writers: 1
+  review_fix_rounds: 2
+
+models:
+  fast: group/orch-fast
+  build: group/orch-build
+  deep: group/orch-deep
+
+privacy:
+  default: cloud-ok
+  forbid_cloud_fallback_for_local_runs: true
+
+state:
+  directory: ~/.local/state/pi-orchestrator

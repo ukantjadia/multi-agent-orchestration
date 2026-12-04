@@ -1,0 +1,64 @@
+run_id: run-example-001
+task: Add idempotent customer transaction import
+workflow: standard
+risk: high
+privacy: cloud-ok
+
+context:
+  documents:
+    - docs/imports.md
+    - docs/api.md
+  relevant_files: []
+
+assumptions:
+  - PostgreSQL remains the source of truth
+  - Existing API clients must remain compatible
+
+capabilities:
+  architecture:
+    - api-contracts
+    - concurrency-and-transactions
+    - data-pipelines
+  review:
+    - authentication-and-authorization
+    - sql-and-indexing
+    - performance-and-scalability
+    - observability
+
+agents:
+  - role: context-reader
+    model_tier: fast
+    access: read-only
+  - role: architect
+    model_tier: build
+    access: read-only
+  - role: planner
+    model_tier: build
+    access: read-only
+  - role: worker
+    model_tier: build
+    access: read-write
+  - role: reviewer
+    capability: api-contracts
+    model_tier: fast
+    access: read-only
+  - role: reviewer
+    capability: sql-and-indexing
+    model_tier: build
+    access: read-only
+  - role: verifier
+    access: verification-only
+
+verification:
+  - duplicate import does not duplicate rows
+  - unauthorized request returns the documented error
+  - transaction rollback leaves no partial state
+  - required query plans use the intended indexes
+
+budget:
+  mode: standard
+  estimated_calls: 7
+  estimated_parallel_peak: 2
+  deep_model_calls: 0
+
+approval_required: true

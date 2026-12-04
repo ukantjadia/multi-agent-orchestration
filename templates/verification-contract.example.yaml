@@ -1,0 +1,33 @@
+task: Add idempotent customer transaction import
+
+checks:
+  - id: unit-tests
+    type: command
+    required: true
+    command: "<project test command>"
+    expected: exit-code-0
+
+  - id: duplicate-import
+    type: behavior
+    required: true
+    description: Importing the same source twice does not duplicate records.
+
+  - id: unauthorized
+    type: api
+    required: true
+    description: An unauthenticated request returns the documented 401 response and stable error code.
+
+  - id: rollback
+    type: data-integrity
+    required: true
+    description: A failed import leaves no partial committed state.
+
+  - id: query-plan
+    type: database
+    required: true
+    description: The primary lookup uses the intended index under representative data.
+
+completion:
+  pass: all required checks pass and no blocking review finding remains
+  conditional: implementation works but a declared non-blocking check is unavailable
+  blocked: a required check fails or cannot be executed
