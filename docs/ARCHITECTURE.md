@@ -105,8 +105,18 @@ flowchart LR
 
 ## State layout
 
+The state root is selected per operating system:
+
+| OS | Planned state root |
+|---|---|
+| Linux | `$XDG_STATE_HOME/pi-orchestrator`, falling back to `~/.local/state/pi-orchestrator` |
+| macOS | `~/Library/Application Support/pi-orchestrator` |
+| Windows | `%LOCALAPPDATA%\pi-orchestrator` |
+
+Below that root:
+
 ```text
-~/.local/state/pi-orchestrator/projects/<project-id>/
+projects/<project-id>/
 ├── project.json
 ├── document-index.json
 ├── active-run

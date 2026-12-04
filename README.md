@@ -112,13 +112,14 @@ flowchart LR
 
 See [`docs/EVOLUTION.md`](docs/EVOLUTION.md).
 
-## Can it work without Pi or Magpie?
+## Platforms and portability
 
+- **Linux, macOS and Windows:** Pi supports all three. The documentation and starter configuration can be used on each, but the unfinished orchestrator extension has not yet completed cross-platform validation.
 - **Without Magpie:** yes. Pi can use its own configured providers directly.
 - **Without Pi:** the strategy is portable, but this repository does not currently provide a working adapter for another agent runtime. Another runtime must implement the orchestrator interface, isolated agents, durable state and tool permissions.
 - **With any model provider:** yes in principle, if the runtime can call it and it supports the required context/tools. Provider quality and tool behavior must be evaluated.
 
-See [`docs/PORTABILITY.md`](docs/PORTABILITY.md) and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
+See [`docs/INSTALLATION.md`](docs/INSTALLATION.md), [`docs/PORTABILITY.md`](docs/PORTABILITY.md) and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md).
 
 ## Documentation
 

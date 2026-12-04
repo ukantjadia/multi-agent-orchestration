@@ -8,6 +8,10 @@ This repository currently defines a strategy, schemas and roadmap. It is not an 
 
 The strategy is portable, but the first executable version will depend on Pi's extension interface, trust model, templates and subprocess behavior. Other runtimes require adapters.
 
+## Cross-platform behavior is not yet validated
+
+Linux is the primary development environment. Pi itself supports Linux, macOS and Windows, but the future orchestrator must separately test child-process cancellation, file locking, atomic state writes, path handling, shell commands and permissions on each operating system. Documentation support does not mean the unfinished extension is already cross-platform.
+
 ## Multi-agent output is not automatically accurate
 
 Several agents can repeat the same false assumption, especially when they share a model family or context. Verification evidence remains necessary.
@@ -50,7 +54,7 @@ The system may propose and benchmark improvements, but safety, permissions, priv
 
 ## State storage is local
 
-The planned first version stores state on one machine. Shared/distributed state, team locking and remote continuation are deferred.
+The planned first version stores state on one machine using an OS-appropriate state directory. Shared/distributed state, team locking and remote continuation are deferred. Moving a paused run between Linux, macOS and Windows is not part of the first version.
 
 ## Logs may contain sensitive project context
 
