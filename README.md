@@ -1,8 +1,8 @@
-# Pi Multi-Agent Orchestration
+# Multi-Agent Orchestration
 
 A documents-first, resumable strategy for coordinating specialized AI agents during software engineering work.
 
-> **Project status:** design specification and starter configuration. The durable Pi extension described here is the next implementation phase; it is not finished software yet.
+> **Project status:** design specification and starter configuration. The first runtime adapter is planned but not implemented yet.
 
 ## Why this exists
 
@@ -42,7 +42,7 @@ The detailed lifecycle, including pause, reconciliation and resume, is in [`docs
 
 | Layer | Responsibility |
 |---|---|
-| Pi orchestrator extension | Workflow state, subagents, approvals, cancellation, artifacts and resume |
+| Orchestrator runtime | Workflow state, subagents, approvals, cancellation, artifacts and resume |
 | Magpie (optional) | Models, providers, accounts, logical groups and fallbacks |
 | Skills and capability packs | Engineering methodology and task-specific expertise |
 | Project documents | Product requirements, architecture, constraints and acceptance criteria |
@@ -141,15 +141,15 @@ See [`docs/INSTALLATION.md`](docs/INSTALLATION.md), [`docs/PORTABILITY.md`](docs
 ## Quick start for reviewers
 
 ```bash
-git clone https://github.com/ukantjadia/pi-multi-agent-orchestration.git
-cd pi-multi-agent-orchestration
+git clone https://github.com/ukantjadia/multi-agent-orchestration.git
+cd multi-agent-orchestration
 ```
 
 Start with [`docs/README.md`](docs/README.md). The configuration examples are in [`templates/`](templates/).
 
 ## Next implementation milestone
 
-Build the smallest usable Pi extension around Pi's shipped subagent pattern:
+Build the smallest usable runtime adapter. Pi is the first target because it already provides extensions, project trust and isolated subagent patterns:
 
 1. durable state and crash recovery;
 2. document indexing and fingerprints;

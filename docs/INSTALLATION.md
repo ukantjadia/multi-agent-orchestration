@@ -67,28 +67,28 @@ The repository can live anywhere. It does not need to be inside Pi's configurati
 ### Linux and macOS
 
 ```bash
-git clone https://github.com/ukantjadia/pi-multi-agent-orchestration.git
-cd pi-multi-agent-orchestration
+git clone https://github.com/ukantjadia/multi-agent-orchestration.git
+cd multi-agent-orchestration
 ```
 
 Example locations:
 
 ```text
-~/src/pi-multi-agent-orchestration
-~/projects/pi-multi-agent-orchestration
+~/src/multi-agent-orchestration
+~/projects/multi-agent-orchestration
 ```
 
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/ukantjadia/pi-multi-agent-orchestration.git
-Set-Location .\pi-multi-agent-orchestration
+git clone https://github.com/ukantjadia/multi-agent-orchestration.git
+Set-Location .\multi-agent-orchestration
 ```
 
 Example location:
 
 ```text
-C:\Users\YOUR_NAME\Projects\pi-multi-agent-orchestration
+C:\Users\YOUR_NAME\Projects\multi-agent-orchestration
 ```
 
 ## 3. Copy the starter configuration into a project
@@ -101,7 +101,7 @@ From the target project root:
 
 ```bash
 mkdir -p .pi
-cp /path/to/pi-multi-agent-orchestration/templates/project-config.example.yaml .pi/orchestrator.yaml
+cp /path/to/multi-agent-orchestration/templates/project-config.example.yaml .pi/orchestrator.yaml
 ```
 
 ### Windows PowerShell
@@ -110,7 +110,7 @@ From the target project root:
 
 ```powershell
 New-Item -ItemType Directory -Force .pi | Out-Null
-Copy-Item C:\path\to\pi-multi-agent-orchestration\templates\project-config.example.yaml .pi\orchestrator.yaml
+Copy-Item C:\path\to\multi-agent-orchestration\templates\project-config.example.yaml .pi\orchestrator.yaml
 ```
 
 Edit the copied file for document patterns, approvals, privacy, concurrency and budget defaults.

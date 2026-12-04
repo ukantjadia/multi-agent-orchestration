@@ -1,8 +1,8 @@
 # Final Decisions
 
-## D1. Build one reusable Pi orchestrator
+## D1. Build one reusable orchestrator
 
-The first implementation is generic and reusable across repositories. Project-specific behavior is supplied later through project documents and optional `.pi/orchestrator.yaml` overrides.
+The design is generic and reusable across repositories. Project-specific behavior is supplied later through project documents and runtime-specific overrides. Pi is the first planned adapter, not part of the project's identity.
 
 ## D2. Use a small permanent agent set
 
@@ -76,9 +76,9 @@ The orchestrator may propose and benchmark prompt, capability and routing improv
 
 The first executable adapter targets Pi. The architecture and schemas remain portable, while other runtimes require explicit execution, trust, tool-policy and state adapters.
 
-## D20. Use the descriptive project name
+## D20. Keep the project name runtime-neutral
 
-The public repository is named `pi-multi-agent-orchestration` so readers understand both the initial runtime and the purpose. The strategy itself remains broader than one provider.
+The public repository is named `multi-agent-orchestration`. Runtime-specific implementation details belong in adapters and installation documentation, not in the project name.
 
 ## Rejected alternatives
 
